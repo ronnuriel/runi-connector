@@ -1,27 +1,37 @@
 import Foundation
 
 let widgetKind = "ReichmanCourseDeadlines"
+private func moodleDestination(_ value: String) -> URL? {
+  guard let url = URL(string: value), url.scheme == "https", url.host == "moodle.runi.ac.il" else {
+    return nil
+  }
+  return url
+}
+
+struct MoodleCourse: Codable, Identifiable {
+  let id, name, url: String
+  var destination: URL? { moodleDestination(url) }
+}
+
 struct TaskItem: Codable, Hashable {
   let title, course, url: String
   let due: Double?
   let draft: Bool
+  var courseID: String? = nil
   var statusUnknown: Bool? = nil
   var courseLine: String { statusUnknown == true ? "מצב הגשה לא ידוע · " + course : course }
-  var destination: URL? {
-    guard let u = URL(string: url), u.scheme == "https", u.host == "moodle.runi.ac.il" else {
-      return nil
-    }
-    return u
-  }
+  var destination: URL? { moodleDestination(url) }
 }
 struct Update: Codable {
   let course, task, text: String
   let question, important: Bool
+  var courseID: String? = nil
 }
 struct Summary: Codable {
   let updated: Double
   let tasks: [TaskItem]
   let posts: [Update]?
+  var courses: [MoodleCourse]? = nil
   var connected: Bool? = nil
   static var file: URL {
     let dir = getpwuid(getuid()).map { String(cString: $0.pointee.pw_dir) } ?? NSHomeDirectory()

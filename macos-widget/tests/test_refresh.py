@@ -4,7 +4,7 @@ import datetime as dt
 import unittest
 from unittest.mock import Mock
 
-from refresh import TZ, get_posts, get_tasks, require_current_year, submission_status
+from refresh import TZ, get_posts, get_courses_and_tasks, require_current_year, submission_status
 
 
 class WidgetFeedTests(unittest.TestCase):
@@ -29,16 +29,20 @@ class WidgetFeedTests(unittest.TestCase):
         link = base + "/mod/assign/view.php?id=7"
         date = "Wed, 1 Apr 2099, 18:30"
         client.tool.side_effect = [
-            "Test's courses (1):\n- Example | course no. 101 | moodle id 20",
+            "Test's courses (2):\n- Example | course no. 101 | moodle id 20\n- Seminar | course no. ? | moodle id 21",
             status,
             f"Due in the next 120 days:\n- {date} — Example: HW1 is due ({link})",
             f"Example — assignments\n## HW1\nDue: {date}\n## HW2\nDue: {date}\n## HW3\nDue: {date}\n## HW0\nDue: Mon, 1 Jan 2001, 12:00",
             f"Example\n## HW10 (due {date})\nSubmission: submitted\nGrade: 80\n## HW1 (due {date})\nSubmission: draft · grading: notgraded\nGrade: not graded yet",
             f"Example\n## HW2 (due {date})\nSubmission: submitted, last changed {date}\nGrade: not graded yet",
             "Error: Cannot read properties of null",
+            "Seminar has no Moodle assignments yet.",
             status,
         ]
-        tasks = get_tasks(client)
+        courses, tasks = get_courses_and_tasks(client)
+        self.assertEqual([(c["id"], c["name"]) for c in courses], [("20", "Example"), ("21", "Seminar")])
+        self.assertEqual(courses[1]["url"], f"{base}/course/view.php?id=21")
+        self.assertTrue(all(t["courseID"] == "20" for t in tasks))
         self.assertEqual(
             [(t["title"], t["url"], t["draft"], t["statusUnknown"]) for t in tasks],
             [("HW1", link, True, False), ("HW3", f"{base}/course/view.php?id=20", False, True)],

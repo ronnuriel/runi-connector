@@ -106,7 +106,7 @@ def submission_status(client, course_id, title, date):
     return "unknown"
 
 
-def get_tasks(client):
+def get_courses_and_tasks(client):
     roster = client.tool("list_courses")
     if "'s courses (" not in roster:
         raise ValueError("course list")
@@ -126,8 +126,11 @@ def get_tasks(client):
             calendar.setdefault(
                 (timestamp(date), key(re.sub(r" is due$", "", title))), []
             ).append((course, url))
+    roster_items = []
     tasks = []
     for fullname, number, course_id in courses:
+        course_url = f"{base}/course/view.php?id={course_id}"
+        roster_items.append(dict(id=course_id, name=fullname, url=course_url))
         report = client.tool("get_assignments", course=course_id)
         if report.endswith(" has no Moodle assignments yet."):
             continue
@@ -144,11 +147,12 @@ def get_tasks(client):
             entries = calendar.get((due, key(title)), [])
             course, url = entries[0] if len(entries) == 1 else (fullname, "")
             if not url:
-                url = f"{base}/course/view.php?id={course_id}"
+                url = course_url
             tasks.append(
                 dict(
                     title=title,
                     course=course,
+                    courseID=course_id,
                     name=fullname,
                     number=number,
                     due=due,
@@ -158,7 +162,7 @@ def get_tasks(client):
                 )
             )
     require_current_year(client, now)
-    return sorted(
+    return roster_items, sorted(
         tasks, key=lambda x: x["due"] if x["due"] is not None else float("inf")
     )
 
@@ -263,6 +267,7 @@ def get_posts(client, tasks, status):
             results.append(
                 dict(
                     course=task["course"],
+                    courseID=task["courseID"],
                     task=title,
                     pid=pid,
                     subject=subject,
@@ -310,6 +315,7 @@ if __name__ == "__main__":
             print(
                 json.dumps(
                     dict(
+                        courses=[],
                         tasks=[],
                         posts=None,
                         connected=False,
@@ -318,7 +324,7 @@ if __name__ == "__main__":
                 )
             )
             raise SystemExit(0)
-        tasks = get_tasks(client)
+        courses, tasks = get_courses_and_tasks(client)
         try:
             posts = get_posts(client, tasks, status)
         except Exception:
@@ -326,6 +332,7 @@ if __name__ == "__main__":
         print(
             json.dumps(
                 dict(
+                    courses=courses,
                     tasks=tasks,
                     posts=posts,
                     connected=True,

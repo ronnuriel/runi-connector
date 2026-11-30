@@ -4,7 +4,7 @@ Add **Reichman Courses** from the Mac's **Edit Widgets** gallery. The small size
 
 ## Install on your Mac
 
-The standalone installer is for macOS 14 or later. [Download the unsigned 2.7 pre-release](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.7-beta.1). macOS may ask for approval when opening the installer. Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
+The standalone installer is for macOS 14 or later. [Download the unsigned 2.8 pre-release](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.8-beta.1). macOS may ask for approval when opening the installer. Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
 
 1. Double-click the package and install it for your user account.
 2. In Finder, press **Shift-Command-H**, open **Applications**, then **Reichman Courses**. Choose **חיבור חשבון**, complete the browser sign-in and return to the app to click **סיימתי, רענון הגשות**. Piazza is optional. The connector stores your login in your Mac's Keychain.
@@ -12,9 +12,11 @@ The standalone installer is for macOS 14 or later. [Download the unsigned 2.7 pr
 
 The package includes the native widget, the connector and its Node and Python runtimes. Students only need the package and their own Reichman login. Installing a later signed version replaces the app in the same location.
 
+The dashboard sidebar lists every enrolled Moodle course. Choose one to see its pending assignments and related Piazza notes, or open its page in Moodle. Choose **כל הקורסים** to return to all deadlines.
+
 ## Updating the app
 
-Starting with 2.7, choose **בדיקת עדכונים** in the dashboard footer. The app checks this fork’s public GitHub releases, including newer betas for beta users. If an update is available, choose **הורדת העדכון למק הזה**, quit the app, open the downloaded package and reopen Reichman Courses. Installing over the same per-user app preserves the connector’s Keychain login. Users on 2.6 and earlier install 2.7 once using the release download above.
+Starting with 2.7, choose **בדיקת עדכונים** in the dashboard footer. The app checks this fork’s public GitHub releases, including newer betas for beta users. If an update is available, choose **הורדת העדכון למק הזה**, quit the app, open the downloaded package and reopen Reichman Courses. Installing over the same per-user app preserves the connector’s Keychain login. Users on 2.6 and earlier install the latest package once using the release download above.
 
 ## Desktop app
 

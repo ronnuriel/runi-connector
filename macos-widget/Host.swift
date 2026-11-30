@@ -23,11 +23,11 @@ final class HostDelegate: NSObject, NSApplicationDelegate {
     NSApp.windowsMenu = windowMenu
 
     let window = NSWindow(
-      contentRect: NSRect(x: 0, y: 0, width: 650, height: 535),
+      contentRect: NSRect(x: 0, y: 0, width: 840, height: 550),
       styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false
     )
     window.title = "Reichman Courses"
-    window.minSize = NSSize(width: 510, height: 370)
+    window.minSize = NSSize(width: 650, height: 370)
     window.isReleasedWhenClosed = false
     window.contentView = NSHostingView(rootView: Dashboard(model: model))
     window.center()

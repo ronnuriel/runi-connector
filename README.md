@@ -2,7 +2,7 @@
 
 This fork adds a macOS desktop widget for upcoming Moodle assignments to the original [Reichman Courses connector by Yoav Zrihan](https://github.com/0xYoyo/runi-connector). Widget development continues here on `main`.
 
-**הורדה למק (macOS 14 ומעלה)** · [גרסת בדיקה 2.7 — מתקין לא חתום ל־Apple Silicon ול־Intel](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.7-beta.1). אחרי ההתקנה פותחים את Reichman Courses ולוחצים על חיבור חשבון. החלון מציג הגשות ועדכונים, ואפשר להוסיף את הווידג׳ט דרך Edit Widgets. בגרסה הזו מומלץ לבחור Medium עקב דיווח על תצוגה ריקה בגודל Small.
+**הורדה למק (macOS 14 ומעלה)** · [גרסת בדיקה 2.8 — מתקין לא חתום ל־Apple Silicon ול־Intel](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.8-beta.1). אחרי ההתקנה פותחים את Reichman Courses ולוחצים על חיבור חשבון. בסרגל הצד בוחרים קורס כדי לראות את ההגשות והעדכונים שלו ולפתוח אותו ב־Moodle, ואפשר להוסיף את הווידג׳ט דרך Edit Widgets. בגרסה הזו מומלץ לבחור Medium עקב דיווח על תצוגה ריקה בגודל Small.
 
 Ask Claude about your own Reichman University courses, in plain language:
 

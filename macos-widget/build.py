@@ -15,9 +15,9 @@ APP_NAME = "Reichman Courses.app"
 HOST_ID = "local.reichman.studentdesk"
 AGENT = "local.reichman.widget-refresh"
 # Independent of the npm/MCPB release version.
-VERSION = "2.7"
+VERSION = "2.8"
 RELEASE_TAG = f"widget-v{VERSION}-beta.1"
-BUILD_NUMBER = "9"
+BUILD_NUMBER = "10"
 
 
 def run(*args):

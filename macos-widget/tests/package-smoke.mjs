@@ -25,6 +25,7 @@ const options = { env, timeout: 45_000 };
 try {
   const signedOut = JSON.parse((await run(feed, [], options)).stdout);
   assert.deepEqual(signedOut.tasks, []);
+  assert.deepEqual(signedOut.courses, []);
   assert.equal(signedOut.connected, false);
   const setup = spawn(feed, ["--connect"], { ...options, stdio: ["pipe", "pipe", "inherit"] });
   const closed = once(setup, "close");
@@ -55,7 +56,11 @@ try {
     summary = JSON.parse((await run(feed, [], options)).stdout);
   }
   assert.equal(summary.connected, true);
+  assert.equal(summary.courses.length, 1);
+  assert.equal(summary.courses[0].id, "20");
+  assert.match(summary.courses[0].url, /course\/view\.php\?id=20$/);
   assert.equal(summary.tasks.length, 1);
+  assert.equal(summary.tasks[0].courseID, summary.courses[0].id);
   assert.equal(summary.tasks[0].title, "Package smoke assignment");
   assert.equal(summary.tasks[0].due, due);
   assert.match(summary.tasks[0].url, /\/mod\/assign\/view\.php\?id=7$/);

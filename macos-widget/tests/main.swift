@@ -48,3 +48,11 @@ precondition(
   AppUpdate.newest(in: [intel], after: currentBeta, architecture: "x86_64")?.isUnsigned == true)
 precondition(WidgetVersion(tag: "widget-v2.10")! > WidgetVersion(tag: "widget-v2.9.9")!)
 print("Widget update selection checks passed")
+
+let priorCache = Data("""
+  {"updated":1,"connected":true,"tasks":[{"title":"A","course":"C","url":"","draft":false}],
+   "posts":[{"course":"C","task":"A","text":"U","question":false,"important":true}]}
+  """.utf8)
+let priorSummary = try JSONDecoder().decode(Summary.self, from: priorCache)
+precondition(priorSummary.courses == nil && priorSummary.tasks.first?.title == "A")
+precondition(priorSummary.posts?.first?.text == "U")

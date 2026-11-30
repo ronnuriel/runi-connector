@@ -64,6 +64,7 @@ final class DashboardModel: ObservableObject {
 struct Dashboard: View {
   @ObservedObject var model: DashboardModel
   @State private var now = Date()
+  @State private var showingUpdates = false
   private let tick = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
   var body: some View {
@@ -163,6 +164,9 @@ struct Dashboard: View {
         if model.summary?.connected == true {
           Label("Moodle מחובר", systemImage: "checkmark.circle")
         }
+        Button("בדיקת עדכונים") { showingUpdates = true }
+          .popover(isPresented: $showingUpdates) { UpdatePanel() }
+
       }.font(.caption).foregroundStyle(.secondary).padding(.horizontal, 24).padding(.vertical, 10)
     }
     .background(Color(nsColor: .windowBackgroundColor))
@@ -204,6 +208,55 @@ struct Dashboard: View {
       }.buttonStyle(.plain).help("פתיחה ב־Moodle")
     } else {
       Text(verbatim: item.title).bold()
+    }
+  }
+}
+
+private struct UpdatePanel: View {
+  enum CheckState {
+    case checking, current
+    case available(AppUpdate)
+    case failed
+  }
+
+  @State private var state = CheckState.checking
+  @State private var attempt = 0
+  private let tag = Bundle.main.object(forInfoDictionaryKey: "WidgetReleaseTag") as? String ?? ""
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text("עדכוני תוכנה").font(.headline)
+      Text("גרסה מותקנת: " + String(tag.dropFirst("widget-v".count))).foregroundStyle(.secondary)
+      switch state {
+      case .checking:
+        HStack {
+          ProgressView().controlSize(.small)
+          Text("בודק אם יש גרסה חדשה…")
+        }
+      case .current:
+        Label("הגרסה שלך מעודכנת", systemImage: "checkmark.circle")
+      case .available(let update):
+        Text("גרסה זמינה: " + update.label).fontWeight(.semibold)
+        if update.isUnsigned { Text("זהו מתקין בדיקה לא חתום.").foregroundStyle(.secondary) }
+        Text("בסיום ההורדה יש לסגור את האפליקציה, לפתוח את המתקין ולהפעיל את האפליקציה מחדש.")
+        Link("הורדת העדכון למק הזה", destination: update.installer).buttonStyle(.borderedProminent)
+      case .failed:
+        Text("לא ניתן לבדוק עדכונים כרגע.")
+        Button("ניסיון נוסף") { attempt += 1 }
+      }
+    }
+    .font(.body).padding(16).frame(width: 285, alignment: .leading)
+    .environment(\.layoutDirection, .rightToLeft)
+    .task(id: attempt) {
+      state = .checking
+      do {
+        let update = try await AppUpdate.check(
+          installedTag: tag, architecture: AppUpdate.architecture)
+        try Task.checkCancellation()
+        state = update.map(CheckState.available) ?? .current
+      } catch {
+        if !Task.isCancelled { state = .failed }
+      }
     }
   }
 }

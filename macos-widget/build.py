@@ -15,8 +15,9 @@ APP_NAME = "Reichman Courses.app"
 HOST_ID = "local.reichman.studentdesk"
 AGENT = "local.reichman.widget-refresh"
 # Independent of the npm/MCPB release version.
-VERSION = "2.6"
-BUILD_NUMBER = "8"
+VERSION = "2.7"
+RELEASE_TAG = f"widget-v{VERSION}-beta.1"
+BUILD_NUMBER = "9"
 
 
 def run(*args):
@@ -66,6 +67,7 @@ def compile_target(bundle, executable, identifier, extension=False):
         info.update(
             CFBundlePackageType="APPL",
             CFBundleIconFile="Courses.icns",
+            WidgetReleaseTag=RELEASE_TAG,
             LSUIElement=True,
         )
     plist(contents / "Info.plist", info)
@@ -73,7 +75,7 @@ def compile_target(bundle, executable, identifier, extension=False):
         *compiler,
         SOURCE / "Shared.swift",
         SOURCE / ("Widget.swift" if extension else "Host.swift"),
-        *([] if extension else [SOURCE / "Dashboard.swift"]),
+        *([] if extension else [SOURCE / "Dashboard.swift", SOURCE / "AppUpdates.swift"]),
         "-o",
         binaries / executable,
     )

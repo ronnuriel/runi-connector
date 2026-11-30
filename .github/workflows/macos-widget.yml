@@ -27,7 +27,7 @@ jobs:
         working-directory: macos-widget
         run: |
           python3 -m unittest discover -s tests
-          xcrun swiftc Shared.swift tests/main.swift -o "$RUNNER_TEMP/widget-calendar-test"
+          xcrun swiftc Shared.swift AppUpdates.swift tests/main.swift -o "$RUNNER_TEMP/widget-calendar-test"
           "$RUNNER_TEMP/widget-calendar-test"
       - name: Build and verify native extension
         run: python3 macos-widget/build.py

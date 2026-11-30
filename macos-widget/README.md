@@ -4,7 +4,7 @@ Add **Reichman Courses** from the Mac's **Edit Widgets** gallery. The small size
 
 ## Install on your Mac
 
-The standalone installer is for macOS 14 or later. Once a maintainer publishes a signed package, download the `.pkg` for your Mac from the project's [Releases](https://github.com/0xYoyo/runi-connector/releases). Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
+The standalone installer is for macOS 14 or later. [Download the unsigned 2.5 pre-release](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.5-beta.1). macOS may ask for approval when opening the installer. Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
 
 1. Double-click the package and install it for your user account.
 2. In Finder, press **Shift-Command-H**, open **Applications**, then **Reichman Courses**. Choose **Connect accounts…**, complete the browser sign-in and return to the app to click **Done**. Piazza is optional. The connector stores your login in your Mac's Keychain.
@@ -34,7 +34,7 @@ dist/widget-build-env/bin/python macos-widget/package.py \
   --notary-profile "runi-notary"
 ```
 
-After both packages pass, attach them to the intended GitHub Release using its **Edit release** page and share the asset links. The CLI equivalent for an existing release is `gh release upload TAG PATH_TO_SIGNED_PKG --repo 0xYoyo/runi-connector`. The widget uses its own version and a separate release asset from the cross-platform connector.
+After both packages pass, attach them to the intended GitHub Release using its **Edit release** page and share the asset links. The CLI equivalent for an existing release is `gh release upload TAG PATH_TO_SIGNED_PKG --repo ronnuriel/runi-connector`. The widget uses its own version and a separate release asset from the cross-platform connector.
 
 ## Install from a checkout
 

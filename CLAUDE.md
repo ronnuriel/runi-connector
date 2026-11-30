@@ -1,6 +1,6 @@
 # RUNI Connector
 
-Unofficial remote MCP server (Cloudflare Worker) that lets Reichman University students query their own Moodle courses and syllabi from Claude, ChatGPT, Codex or Gemini. Owner: Yoyo (0xYoyo). See README.md for the user-facing description.
+Unofficial remote MCP server (Cloudflare Worker) that lets Reichman University students query their own Moodle courses and syllabi from Claude, ChatGPT, Codex or Gemini. This fork is maintained in ronnuriel/runi-connector. The original connector is by Yoyo (0xYoyo). See README.md for the user-facing description.
 
 ## Commands
 
@@ -81,4 +81,4 @@ Unofficial remote MCP server (Cloudflare Worker) that lets Reichman University s
 
 - `MOODLE_BASE` is per academic year (`https://moodle.runi.ac.il/2027`); update every October.
 - Real login verified 2026-10-14: Moodle launch.php → auth.runi.ac.il SAML IdP → my.runi.ac.il F5 my.policy login → back; no 2FA. Token lifetime not yet measured.
-- Commit as `0xYoyo <113042560+0xYoyo@users.noreply.github.com>`; GitHub rejects pushes that expose the private email.
+- Commit with your own GitHub identity. Use your GitHub noreply address if email privacy is enabled.

@@ -1,5 +1,9 @@
 # Reichman Courses (unofficial)
 
+This fork adds a macOS desktop widget for upcoming Moodle assignments to the original [Reichman Courses connector by Yoav Zrihan](https://github.com/0xYoyo/runi-connector). Widget development continues here on `main`.
+
+**הורדה למק (macOS 14 ומעלה)** · [גרסת בדיקה 2.5 — מתקין לא חתום ל־Apple Silicon ול־Intel](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.5-beta.1). אחרי ההתקנה פותחים את Reichman Courses, מתחברים לחשבון ובוחרים את הווידג׳ט ב־Edit Widgets. בגרסה הזו מומלץ לבחור Medium עקב דיווח על תצוגה ריקה בגודל Small.
+
 Ask Claude about your own Reichman University courses, in plain language:
 
 > "What's the grade formula for Algorithms?"

@@ -25,6 +25,7 @@ const options = { env, timeout: 45_000 };
 try {
   const signedOut = JSON.parse((await run(feed, [], options)).stdout);
   assert.deepEqual(signedOut.tasks, []);
+  assert.equal(signedOut.connected, false);
   const setup = spawn(feed, ["--connect"], { ...options, stdio: ["pipe", "pipe", "inherit"] });
   const closed = once(setup, "close");
   try {
@@ -53,6 +54,7 @@ try {
   } else {
     summary = JSON.parse((await run(feed, [], options)).stdout);
   }
+  assert.equal(summary.connected, true);
   assert.equal(summary.tasks.length, 1);
   assert.equal(summary.tasks[0].title, "Package smoke assignment");
   assert.equal(summary.tasks[0].due, due);

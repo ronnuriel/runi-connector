@@ -209,7 +209,7 @@ def main():
         installer_resources.mkdir()
         (installer_resources / "Finished.html").write_text(
             "<html><body><h2>Open Reichman Courses</h2><p>In Finder, press Shift–Command–H, "
-            "open Applications, then open Reichman Courses and choose Connect accounts. "
+            "open Applications, then open Reichman Courses and choose the account connection button (חיבור חשבון). "
             "Piazza is optional.</p><p>Right-click the desktop, choose Edit Widgets and search "
             "for Reichman Courses.</p></body></html>",
             encoding="utf8",

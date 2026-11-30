@@ -310,7 +310,10 @@ if __name__ == "__main__":
             print(
                 json.dumps(
                     dict(
-                        tasks=[], posts=None, updated=int(dt.datetime.now().timestamp())
+                        tasks=[],
+                        posts=None,
+                        connected=False,
+                        updated=int(dt.datetime.now().timestamp()),
                     )
                 )
             )
@@ -323,7 +326,10 @@ if __name__ == "__main__":
         print(
             json.dumps(
                 dict(
-                    tasks=tasks, posts=posts, updated=int(dt.datetime.now().timestamp())
+                    tasks=tasks,
+                    posts=posts,
+                    connected=True,
+                    updated=int(dt.datetime.now().timestamp()),
                 ),
                 ensure_ascii=False,
             )

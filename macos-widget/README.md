@@ -4,13 +4,17 @@ Add **Reichman Courses** from the Mac's **Edit Widgets** gallery. The small size
 
 ## Install on your Mac
 
-The standalone installer is for macOS 14 or later. [Download the unsigned 2.5 pre-release](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.5-beta.1). macOS may ask for approval when opening the installer. Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
+The standalone installer is for macOS 14 or later. [Download the unsigned 2.6 pre-release](https://github.com/ronnuriel/runi-connector/releases/tag/widget-v2.6-beta.1). macOS may ask for approval when opening the installer. Choose `arm64` for Apple Silicon or `x86_64` for Intel. You can check your chip in **About This Mac**.
 
 1. Double-click the package and install it for your user account.
-2. In Finder, press **Shift-Command-H**, open **Applications**, then **Reichman Courses**. Choose **Connect accounts…**, complete the browser sign-in and return to the app to click **Done**. Piazza is optional. The connector stores your login in your Mac's Keychain.
-3. Right-click the desktop, choose **Edit Widgets**, and add **Reichman Courses**. The footer shows when it last fetched data. Open the app and choose **Refresh now** for a manual update.
+2. In Finder, press **Shift-Command-H**, open **Applications**, then **Reichman Courses**. Choose **חיבור חשבון**, complete the browser sign-in and return to the app to click **סיימתי, רענון הגשות**. Piazza is optional. The connector stores your login in your Mac's Keychain.
+3. Right-click the desktop, choose **Edit Widgets**, and add **Reichman Courses**. The footer shows when it last fetched data. Open the app and choose **רענון** for a manual update.
 
 The package includes the native widget, the connector and its Node and Python runtimes. Students only need the package and their own Reichman login. Installing a later signed version replaces the app in the same location.
+
+## Desktop app in 2.6
+
+Opening the app displays a Hebrew dashboard with the next deadline, the rest of the assignment list and relevant Piazza excerpts when available. Use **חיבור חשבון** to sign in through your browser and **סיימתי, רענון הגשות** when finished. **רענון** updates the app and the widget together. The window opens immediately using the last successful refresh.
 
 ## Build, sign and publish the installer
 

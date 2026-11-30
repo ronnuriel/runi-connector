@@ -22,6 +22,7 @@ struct Summary: Codable {
   let updated: Double
   let tasks: [TaskItem]
   let posts: [Update]?
+  var connected: Bool? = nil
   static var file: URL {
     let dir = getpwuid(getuid()).map { String(cString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
     return URL(fileURLWithPath: dir).appendingPathComponent(

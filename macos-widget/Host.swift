@@ -1,53 +1,59 @@
 import AppKit
+import SwiftUI
 import WidgetKit
 
-private func dialog(_ title: String, _ message: String, _ buttons: [String]) -> Int {
-  let alert = NSAlert()
-  alert.messageText = title
-  alert.informativeText = message
-  for button in buttons { alert.addButton(withTitle: button) }
-  NSApp.activate(ignoringOtherApps: true)
-  return alert.runModal().rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
-}
-
 final class HostDelegate: NSObject, NSApplicationDelegate {
+  private var window: NSWindow?
+  private let model = DashboardModel()
+
   func applicationDidFinishLaunching(_ notification: Notification) {
+    let menu = NSMenu()
+    let appMenu = NSMenu()
+    appMenu.addItem(
+      withTitle: "סגירת Reichman Courses", action: #selector(NSApplication.terminate(_:)),
+      keyEquivalent: "q")
+    let appItem = menu.addItem(withTitle: "", action: nil, keyEquivalent: "")
+    appItem.submenu = appMenu
+    let windowMenu = NSMenu(title: "חלון")
+    windowMenu.addItem(
+      withTitle: "סגירת חלון", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+    let windowItem = menu.addItem(withTitle: "חלון", action: nil, keyEquivalent: "")
+    windowItem.submenu = windowMenu
+    NSApp.mainMenu = menu
+    NSApp.windowsMenu = windowMenu
+
+    let window = NSWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 650, height: 535),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false
+    )
+    window.title = "Reichman Courses"
+    window.minSize = NSSize(width: 510, height: 370)
+    window.isReleasedWhenClosed = false
+    window.contentView = NSHostingView(rootView: Dashboard(model: model))
+    window.center()
+    window.setFrameAutosaveName("ReichmanDashboard")
+    self.window = window
+    showWindow()
     if CourseHost.isPackaged {
-      do {
-        try CourseHost.enableBackgroundRefresh()
-      } catch {
-        _ = dialog("Background refresh unavailable", error.localizedDescription, ["OK"])
-      }
-      let answer = dialog(
-        "Reichman Courses",
-        "Connect your own Reichman account. Piazza is optional. To place the widget, open Edit Widgets on the desktop and search for Reichman Courses.",
-        ["Connect accounts…", "Refresh now", "Close"])
-      if answer == 2 {
-        NSApp.terminate(nil)
-        return
-      }
-      if answer == 0 {
-        do {
-          try CourseHost.connect()
-        } catch {
-          _ = dialog("Could not open the sign-in page", error.localizedDescription, ["OK"])
-          NSApp.terminate(nil)
-          return
-        }
+      do { try CourseHost.enableBackgroundRefresh() } catch {
+        model.agentWarning = "הרענון האוטומטי לא הופעל. אפשר לרענן מהחלון."
       }
     }
-    DispatchQueue.global(qos: .utility).async {
-      let success = CourseHost.refresh()
-      DispatchQueue.main.async {
-        if CourseHost.isPackaged && !success {
-          _ = dialog(
-            "Refresh did not finish",
-            "Check your connection, then open Reichman Courses to try again.", ["OK"])
-        }
-        NSApp.terminate(nil)
-      }
-    }
+    model.refresh()
   }
+
+  private func showWindow() {
+    window?.deminiaturize(nil)
+    window?.makeKeyAndOrderFront(nil)
+    NSApp.activate(ignoringOtherApps: true)
+  }
+
+  func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool
+  {
+    showWindow()
+    return true
+  }
+  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
   func application(_ application: NSApplication, open urls: [URL]) {
     for url in urls where url.scheme == "https" && url.host == "moodle.runi.ac.il" {
       NSWorkspace.shared.open(url)
@@ -74,18 +80,14 @@ struct CourseHost {
     return proc
   }
 
-  static func connect() throws {
+  // Keeping stdin open keeps the connector serving the local sign-in page for both accounts.
+  static func startSignIn() throws -> (URL, FileHandle) {
     let proc = worker(["--connect"])
     let output = Pipe()
     let input = Pipe()
     proc.standardOutput = output
     proc.standardInput = input
     try proc.run()
-    defer {
-      input.fileHandleForWriting.closeFile()
-      proc.waitUntilExit()
-    }
-    // The worker writes one loopback URL and waits for EOF while the browser is open.
     var line = Data()
     while line.count < 256 {
       let byte = output.fileHandleForReading.readData(ofLength: 1)
@@ -93,13 +95,12 @@ struct CourseHost {
       line.append(byte)
     }
     guard let url = URL(string: String(decoding: line, as: UTF8.self)),
-      url.scheme == "http", url.host == "127.0.0.1", url.port != nil,
-      NSWorkspace.shared.open(url)
-    else { throw URLError(.cannotConnectToHost) }
-    _ = dialog(
-      "Finish connecting in your browser",
-      "After signing in and choosing whether to add Piazza, return here to refresh your widget.",
-      ["Done"])
+      url.scheme == "http", url.host == "127.0.0.1", url.port != nil
+    else {
+      input.fileHandleForWriting.closeFile()
+      throw URLError(.cannotConnectToHost)
+    }
+    return (url, input.fileHandleForWriting)
   }
 
   static func enableBackgroundRefresh() throws {
@@ -161,7 +162,7 @@ struct CourseHost {
       let application = NSApplication.shared
       let delegate = HostDelegate()
       application.delegate = delegate
-      application.setActivationPolicy(.accessory)
+      application.setActivationPolicy(.regular)
       withExtendedLifetime(delegate) { application.run() }
       return
     }

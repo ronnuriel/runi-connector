@@ -15,8 +15,8 @@ APP_NAME = "Reichman Courses.app"
 HOST_ID = "local.reichman.studentdesk"
 AGENT = "local.reichman.widget-refresh"
 # Independent of the npm/MCPB release version.
-VERSION = "2.5"
-BUILD_NUMBER = "7"
+VERSION = "2.6"
+BUILD_NUMBER = "8"
 
 
 def run(*args):
@@ -63,12 +63,17 @@ def compile_target(bundle, executable, identifier, extension=False):
             ["-application-extension", "-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"]
         )
     else:
-        info.update(CFBundlePackageType="APPL", LSUIElement=True)
+        info.update(
+            CFBundlePackageType="APPL",
+            CFBundleIconFile="Courses.icns",
+            LSUIElement=True,
+        )
     plist(contents / "Info.plist", info)
     run(
         *compiler,
         SOURCE / "Shared.swift",
         SOURCE / ("Widget.swift" if extension else "Host.swift"),
+        *([] if extension else [SOURCE / "Dashboard.swift"]),
         "-o",
         binaries / executable,
     )
@@ -90,6 +95,7 @@ def build(node=None, *, app=None, prepare_runtime=None, identity=None):
     compile_target(widget, "CoursesWidget", HOST_ID + ".widget", extension=True)
     resources = app / "Contents/Resources"
     resources.mkdir(exist_ok=True)
+    shutil.copyfile(SOURCE / "Courses.icns", resources / "Courses.icns")
     if prepare_runtime:
         prepare_runtime(app)
     else:
